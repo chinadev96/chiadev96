@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroGrow | Cyberpunk Cannabis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & VARIÁVEIS ===== */
+        :root {
+            --neon-green: #00ff9d;
+            --neon-pink: #ff00ff;
+            --neon-blue: #00d9ff;
+            --neon-purple: #9d00ff;
+            --cyber-dark: #0a0a0f;
+            --cyber-gray: #1a1a2e;
+            --cyber-light: #2d2d44;
+            --matrix-green: #00ff41;
+            --glow-green: rgba(0, 255, 157, 0.7);
+            --glow-pink: rgba(255, 0, 255, 0.7);
+            --cyber-font: 'Courier New', 'Share Tech Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cyber-dark);
+            color: var(--neon-green);
+            font-family: var(--cyber-font);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 0, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 157, 0.05) 0%, transparent 20%),
+                linear-gradient(45deg, var(--cyber-dark) 25%, var(--cyber-gray) 25%, var(--cyber-gray) 50%, var(--cyber-dark) 50%, var(--cyber-dark) 75%, var(--cyber-gray) 75%);
+            background-size: 4px 4px;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 var(--neon-pink), -0.05em -0.05em 0 var(--neon-blue); }
+            14% { text-shadow: 0.05em 0.05em 0 var(--neon-pink), -0.05em 0 0 var(--neon-blue); }
+            28% { text-shadow: 0 0.05em 0 var(--neon-pink), 0.05em 0 0 var(--neon-blue); }
+            42% { text-shadow: -0.05em 0 0 var(--neon-pink), 0 -0.05em 0 var(--neon-blue); }
+            56% { text-shadow: 0.05em 0 0 var(--neon-pink), 0 0.05em 0 var(--neon-blue); }
+            70% { text-shadow: 0 0 0 var(--neon-pink), -0.05em -0.05em 0 var(--neon-blue); }
+            84% { text-shadow: 0.05em 0.05em 0 var(--neon-pink), 0 0 0 var(--neon-blue); }
+            100% { text-shadow: 0 0 0 var(--neon-pink), 0 0 0 var(--neon-blue); }
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { box-shadow: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green), 0 0 15px var(--neon-green); }
+            50% { box-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green), 0 0 30px var(--neon-green); }
+        }
+
+        /* ===== LAYOUT GERAL ===== */
+        .cyber-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to bottom, transparent, var(--neon-green), transparent);
+            animation: scanline 8s linear infinite;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .glitch-text {
+            animation: glitch 3s infinite;
+        }
+
+        /* ===== HEADER ===== */
+        .cyber-header {
+            background: rgba(10, 10, 15, 0.95);
+            border-bottom: 2px solid var(--neon-green);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.3);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            color: var(--neon-pink);
+            animation: pulse 2s infinite;
+        }
+
+        .nav-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cyber-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .cyber-nav a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 15px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cyber-nav a:hover {
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .cyber-nav a.active {
+            color: var(--neon-pink);
+            border: 1px solid var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .login-btn {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-family: var(--cyber-font);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .cyber-hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: flicker 3s infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cyber-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        /* ===== CARDS DE CANNABIS ===== */
+        .strain-card {
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid var(--neon-purple);
+            border-radius: 5px;
+            padding: 25px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strain-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px var(--glow-pink);
+            border-color: var(--neon-pink);
+        }
+
+        .strain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .strain-card:hover::before {
+            left: 100%;
+        }
+
+        .strain-icon {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            animation: float 3s infinite;
+        }
+
+        .strain-name {
+            font-size: 1.8rem;
+            color: var(--neon-pink);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .strain-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--cyber-light);
+            color: var(--neon-blue);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border: 1px solid var(--neon-blue);
+        }
+
+        .strain-type.sativa {
+            background: rgba(0, 255, 157, 0.1);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .strain-type.indica {
+            background: rgba(157, 0, 255, 0.1);
+            border-color: var(--neon-purple);
+            color: var(--neon-purple);
+        }
+
+        .strain-type.hybrid {
+            background: rgba(255, 0, 255, 0.1);
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .strain-desc {
+            color: #ccc;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .strain-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+        }
+
+        .cyber-btn {
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            padding: 10px 20px;
+            font-family: var(--cyber-font);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-btn:hover {
+            background: var(--neon-green);
+            color: var(--cyber-dark);
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        /* ===== SEÇÃO DE TECNOLOGIA ===== */
+        .tech-section {
+            padding: 100px 0;
+            background: rgba(10, 10, 15, 0.7);
+            border-top: 1px solid var(--neon-blue);
+            border-bottom: 1px solid var(--neon-blue);
+            margin: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--neon-blue);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .tech-card {
+            background: rgba(45, 45, 68, 0.6);
+            padding: 30px;
+            border-left: 4px solid var(--neon-green);
+            transition: all 0.3s;
+        }
+
+        .tech-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--neon-green);
+        }
+
+        /* ===== FOOTER ===== */
+        .cyber-footer {
+            background: var(--cyber-gray);
+            padding: 60px 0 30px;
+            border-top: 2px solid var(--neon-purple);
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-title {
+            color: var(--neon-pink);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--neon-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-purple);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--neon-purple);
+            color: var(--cyber-dark);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--neon-purple);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--cyber-light);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ===== MODAL ===== */
+        .cyber-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--cyber-gray);
+            border: 2px solid var(--neon-green);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 0 50px var(--neon-green);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--neon-pink);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            color: var(--neon-green);
+        }
+
+        .modal-title {
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cyber-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: var(--cyber-dark);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-green);
+            font-family: var(--cyber-font);
+        }
+
+        .cyber-input:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .cyber-nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-grid {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .cyber-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ELEMENTOS DE UI ADICIONAIS ===== */
+        .hologram-effect {
+            position: relative;
+        }
+
+        .hologram-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0, 255, 157, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .data-stream {
+            position: fixed;
+            right: 20px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--neon-green), transparent);
+            animation: scanline 4s linear infinite;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .data-stream:nth-child(2) {
+            right: 50px;
+            animation-delay: -2s;
+            background: linear-gradient(to bottom, transparent, var(--neon-pink), transparent);
+        }
+
+        .warning {
+            color: var(--neon-pink);
+            border: 1px solid var(--neon-pink);
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            animation: neonPulse 2s infinite;
+        }
+
+        .thc-meter {
+            height: 10px;
+            background: var(--cyber-light);
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .thc-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-green), var(--matrix-green));
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Linha de varredura -->
+    <div class="scanline"></div>
+    
+    <!-- Fluxo de dados -->
+    <div class="data-stream"></div>
+    <div class="data-stream"></div>
+
+    <!-- HEADER -->
+    <header class="cyber-header">
+        <div class="cyber-container nav-grid">
+            <div class="logo glitch-text">
+                <i class="fas fa-cannabis"></i>
+                NEUROGROW
+            </div>
+            
+            <nav class="cyber-nav">
+                <ul>
+                    <li><a href="#home" class="active">Início</a></li>
+                    <li><a href="#strains">Espécies</a></li>
+                    <li><a href="#tech">Tecnologia</a></li>
+                    <li><a href="#lab">Laboratório</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <button class="login-btn" onclick="openLogin()">
+                <i class="fas fa-user-secret"></i> Acesso Neural
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="cyber-hero" id="home">
+        <div class="cyber-container">
+            <h1 class="hero-title glitch-text">CANNABIS CYBERPUNK</h1>
+            <p class="hero-subtitle">
+                O FUTURO DA CANNABIS ESTÁ AQUI. GENÉTICA DE PONTA, TECNOLOGIA NEURAL 
+                E BIOHACKING PARA UMA EXPERIÊNCIA TRANSHUMANA.
+            </p>
+            
+            <div class="warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                APENAS PARA MAIORES DE 21 ANOS. CONSULTE AS LEIS LOCAIS.
+            </div>
+            
+            <div class="cyber-grid">
+                <!-- Card 1 -->
+                <div class="strain-card hologram-effect">
+                    <div class="strain-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="strain-name">NEURAL BLITZ</h3>
+                    <span class="strain-type sativa">SATIVA 80%</span>
+                    <p class="strain-desc">
+                        Híbrido neural que estimula a criatividade e foco. Perfeito 
+                        para sessões de programação e design.
+                    </p>
+                    
+                    <div class="strain-stats">
+                        <div class="stat">
+                            <div class="stat-value">27%</div>
+                            <div class="stat-label">THC</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2%</div>
+                            <div class="stat-label">CBD</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">9-10</div>
+                            <div class="stat-label">Semanas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="thc-meter">
+                        <div class="thc-level" style="width: 85%"></div>
+                    </div>
+                    
+                    <button class="cyber-btn" onclick="showStrain('Neural Blitz')">
+                        <i class="fas fa-terminal"></i> DETALHES DA CEPA
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="strain-card hologram-effect">
+                    <div class="strain-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3 class="strain-name">CYBER KUSH</h3>
+                    <span class="strain-type indica">INDICA 90%</span>
+                    <p class="strain-desc">
+                        Relaxamento profundo com efeito corporal intenso. Ideal para 
+                        descompressão pós-implante cibernético.
+                    </p>
+                    
+                    <div class="strain-stats">
+                        <div class="stat">
+                            <div class="stat-value">24%</div>
+                            <div class="stat-label">THC</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">3%</div>
+                            <div class="stat-label">CBD</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8-9</div>
+                            <div class="stat-label">Semanas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="thc-meter">
+                        <div class="thc-level" style="width: 75%"></div>
+                    </div>
+                    
+                    <button class="cyber-btn" onclick="showStrain('Cyber Kush')">
+                        <i class="fas fa-terminal"></i> DETALHES DA CEPA
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="strain-card hologram-effect">
+                    <div class="strain-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="strain-name">GLITCH HAZE</h3>
+                    <span class="strain-type hybrid">HÍBRIDO 50/50</span>
+                    <p class="strain-desc">
+                        Efeito glitch: alterna entre euforia e relaxamento. Experiência 
+                        única para realidade virtual aumentada.
+                    </p>
+                    
+                    <div class="strain-stats">
+                        <div class="stat">
+                            <div class="stat-value">22%</div>
+                            <div class="stat-label">THC</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1%</div>
+                            <div class="stat-label">CBD</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">10-11</div>
+                            <div class="stat-label">Semanas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="thc-meter">
+                        <div class="thc-level" style="width: 70%"></div>
+                    </div>
+                    
+                    <button class="cyber-btn" onclick="showStrain('Glitch Haze')">
+                        <i class="fas fa-terminal"></i> DETALHES DA CEPA
+                    </button>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="strain-card hologram-effect">
+                    <div class="strain-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3 class="strain-name">QUANTUM GELATO</h3>
+                    <span class="strain-type hybrid">HÍBRIDO 60/40</span>
+                    <p class="strain-desc">
+                        Superfície quântica com sabor cítrico-docê. Efeito simultâneo 
+                        em múltiplos estados de consciência.
+                    </p>
+                    
+                    <div class="strain-stats">
+                        <div class="stat">
+                            <div class="stat-value">29%</div>
+                            <div class="stat-label">THC</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1.5%</div>
+                            <div class="stat-label">CBD</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">9-10</div>
+                            <div class="stat-label">Semanas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="thc-meter">
+                        <div class="thc-level" style="width: 90%"></div>
+                    </div>
+                    
+                    <button class="cyber-btn" onclick="showStrain('Quantum Gelato')">
+                        <i class="fas fa-terminal"></i> DETALHES DA CEPA
+                    </button>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="strain-card hologram-effect">
+                    <div class="strain-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3 class="strain-name">SATELLITE OG</h3>
+                    <span class="strain-type indica">INDICA 70%</span>
+                    <p class="strain-desc">
+                        Conecta-se com frequências cósmicas. Relaxamento profundo 
+                        com sensação de flutuação orbital.
+                    </p>
+                    
+                    <div class="strain-stats">
+                        <div class="stat">
+                            <div class="stat-value">26%</div>
+                            <div class="stat-label">THC</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2.5%</div>
+                            <div class="stat-label">CBD</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8-9</div>
+                            <div class="stat-label">Semanas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="thc-meter">
+                        <div class="thc-level" style="width: 80%"></div>
+                    </div>
+                    
+                    <button class="cyber-btn" onclick="showStrain('Satellite OG')">
+                        <i class="fas fa-terminal"></i> DETALHES DA CEPA
+                    </button>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="strain-card hologram-effect">
+                    <div class="strain-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="strain-name">ROBO DIESEL</h3>
+                    <span class="strain-type sativa">SATIVA 85%</span>
+                    <p class="strain-desc">
+                        Combustível cibernético para maratonas de hack. Energia limpa 
+                        sem crash posterior.
+                    </p>
+                    
+                    <div class="strain-stats">
+                        <div class="stat">
+                            <div class="stat-value">23%</div>
+                            <div class="stat-label">THC</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1%</div>
+                            <div class="stat-label">CBD</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">11-12</div>
+                            <div class="stat-label">Semanas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="thc-meter">
+                        <div class="thc-level" style="width: 72%"></div>
+                    </div>
+                    
+                    <button class="cyber-btn" onclick="showStrain('Robo Diesel')">
+                        <i class="fas fa-terminal"></i> DETALHES DA CEPA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO TECNOLÓGICA -->
+    <section class="tech-section" id="tech">
+        <div class="cyber-container">
+            <h2 class="section-title">TECNOLOGIA BIOHACK</h2>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3><i class="fas fa-dna"></i> ENGENHARIA GENÉTICA</h3>
+                    <p>CRISPR-Cann9 para modificação precisa de canabinoides.</p>
+                </div>
+                
+                <div class="tech-card">
+                    <h3><i class="fas fa-brain"></i> MAPEAMENTO NEURAL</h3>
+                    <p>Rastreamento de efeitos via interfaces cérebro-computador.</p>
+                </div>
+                
+                <div class="tech-card">
+                    <h3><i class="fas fa-seedling"></i> HIDROPONIA QUÂNTICA</h3>
+                    <p>Sistemas de cultivo com partículas entrelaçadas.</p>
+                </div>
+                
+                <div class="tech-card">
+                    <h3><i class="fas fa-vial"></i> SÍNTESE NANO-THC</h3>
+                    <p>Produção molecular controlada em laboratório.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="cyber-footer" id="contact">
+        <div class="cyber-container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-title">NeuroGrow Labs</h3>
+                    <p>Pioneiros em cannabis cybernética desde 2077.</p>
+                    <p>Nexus District, Neo-Tóquio</p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#strains">Catálogo de Espécies</a></li>
+                        <li><a href="#tech">Nossa Tecnologia</a></li>
+                        <li><a href="#lab">Tour Virtual</a></li>
+                        <li><a href="#research">Pesquisa</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Conecte-se</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-neos"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-hackerrank"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-reddit-alien"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>NEUROGROW © 2077 | TODOS OS DIREITOS RESERVADOS | CONTEÚDO PARA FINS EDUCATIVOS</p>
+                <p>Este site é uma simulação fictícia. Cannabis: consulte as leis locais.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE LOGIN -->
+    <div class="cyber-modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLogin()">&times;</span>
+            <h2 class="modal-title">ACESSO NEURAL</h2>
+            
+            <form id="loginForm">
+                <input type="text" class="cyber-input" placeholder="USUÁRIO" required>
+                <input type="password" class="cyber-input" placeholder="SENHA" required>
+                <button type="submit" class="cyber-btn" style="margin-top: 20px;">
+                    <i class="fas fa-fingerprint"></i> AUTENTICAR
+                </button>
+            </form>
+            
+            <p style="margin-top: 20px; color: var(--neon-blue); text-align: center;">
+                <i class="fas fa-exclamation-circle"></i>
+                Acesso restrito a membros autorizados.
+            </p>
+        </div>
+    </div>
+
+    <!-- MODAL DE CEPA -->
+    <div class="cyber-modal" id="strainModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeStrain()">&times;</span>
+            <h2 class="modal-title" id="modalStrainName">NOME DA CEPA</h2>
+            
+            <div id="strainDetails">
+                <!-- Detalhes serão pre
+                
