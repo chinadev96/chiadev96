@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Park Coffee Shop - Café e Bebidas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-image: url('fundo.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 3em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .header-img {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .header-img img {
+            max-width: 120px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            background-color: rgba(0,0,0,0.7);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffff00;
+            transform: scale(1.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: rgba(255,255,255,0.95);
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #ff6b6b;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .receitas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .receita-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .receita-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .receita-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ffff00;
+            padding-bottom: 10px;
+        }
+
+        .ingredientes {
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .ingredientes h4 {
+            margin-bottom: 8px;
+            color: #ffff00;
+        }
+
+        .ingredientes ul {
+            list-style-position: inside;
+            margin-left: 10px;
+        }
+
+        .ingredientes li {
+            margin: 5px 0;
+        }
+
+        .modo-preparo {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .modo-preparo h4 {
+            color: #ffff00;
+            margin-bottom: 8px;
+        }
+
+        .modo-preparo ol {
+            margin-left: 20px;
+        }
+
+        .modo-preparo li {
+            margin: 5px 0;
+            line-height: 1.6;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .produto-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .produto-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .produto-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .produto-card p {
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .south-park-section {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .south-park-section h3 {
+            color: #ffff00;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .decoracao {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .decoracao img {
+            max-width: 150px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .decoracao img:hover {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffff00;
+            color: #222;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            nav a {
+                margin: 0 10px;
+                font-size: 0.9em;
+            }
+
+            .receita-card, .produto-card {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>☕ South Park Coffee Shop ☕</h1>
+        <p style="color: white; font-size: 1.2em;">As Melhores Bebidas Inspiradas em South Park!</p>
+        <div class="header-img">
+            <img src="randy.jpg" alt="Randy South Park">
+            <img src="randy2.gif" alt="Randy Animado">
+            <img src="TOALINHA.jpg" alt="Decoração">
+        </div>
+    </header>
+
+    <nav>
+        <a href="#home">🏠 Início</a>
+        <a href="#receitas">☕ Bebidas</a>
+        <a href="#produtos">🎁 Produtos</a>
+        <a href="#personagens">👥 Personagens</a>
+        <a href="#contato">📞 Contato</a>
+    </nav>
+
+    <div class="container">
+        <!-- Seção Inicial -->
+        <section id="home">
+            <h2>Bem-vindo ao South Park Coffee Shop!</h2>
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                🎉 Aqui você encontrará as melhores receitas de bebidas de café, chás especiais e drinks
+                inspirados no universo de South Park! Kyle e a turma amam um bom café, e agora você
+                pode preparar bebidas incríveis em casa. Temos desde espressos clássicos até bebidas
+                temáticas exclusivas!
+            </p>
+            <div class="badge">🌟 Bebidas Testadas</div>
+            <div class="badge">☕ Fácil de Fazer</div>
+            <div class="badge">😋 Refrescante</div>
+        </section>
+
+        <!-- Seção de Receitas -->
+        <section id="receitas">
+            <h2>☕ Nossas Melhores Bebidas</h2>
+            
+            <div class="receitas-grid">
+                <!-- Receita 1 -->
+                <div class="receita-card">
+                    <h3>Cappuccino South Park</h3>
+                    <div class="ingredientes">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>30ml de café espresso</li>
+                            <li>100ml de leite vaporizado</li>
+                            <li>50ml de espuma de leite</li>
+                            <li>Canela em pó</li>
+                            <li>Chocolate em pó (opcional)</li>
+                        </ul>
+                    </div>
+                    <div class="modo-preparo">
+                        <h4>Modo de Preparo:</h4>
+                        <ol>
+                            <li>Prepare o espresso em xícara aquecida</li>
+                            <li>Vapore o leite até atingir 65°C</li>
+                            <li>Despeje o leite vaporizado sobre o espresso</li>
+                            <li>Complete com a espuma de leite</li>
+                            <li>Polvilhe canela em pó na superfície</li>
+                            <li>Sirva imediatamente</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Receita 2 -->
+                <div class="receita-card">
+                    <h3>Café com Leite Gelado</h3>
+                    <div class="ingredientes">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>60ml de café espresso</li>
+                            <li>120ml de leite frio</li>
+                            <li>Cubos de gelo</li>
+                            <li>1 colher de sopa de açúcar (opcional)</li>
+                            <li>Calda de caramelo (opcional)</li>
+                        </ul>
+                    </div>
+                    <div class="modo-preparo">
+                        <h4>Modo de Preparo:</h4>
+                        <ol>
+                            <li>Prepare o espresso e deixe esfriar</li>
+                            <li>Adicione cubos de gelo em um copo</li>
+                            <li>Despeje o café sobre o gelo</li>
+                            <li>Complete com leite frio</li>
+                            <li>Misture bem e adicione açúcar se desejar</li>
+                            <li>Decore com calda de caramelo</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Receita 3 -->
+                <div class="receita-card">
+                    <h3>Mocha Quente</h3>
+                    <div class="ingredientes">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>30ml de café espresso</li>
+                            <li>30ml de chocolate quente</li>
+                            <li>120ml de leite quente</li>
+                            <li>Chantilly</li>
+                            <li>Chocolate ralado para decorar</li>
+                        </ul>
+                    </div>
+                    <div class="modo-preparo">
+                        <h4>Modo de Preparo:</h4>
+                        <ol>
+                            <li>Prepare o espresso em xícara aquecida</li>
+                            <li>Adicione o chocolate quente</li>
+                            <li>Complete com leite vaporizado</li>
+                            <li>Mexa bem para misturar</li>
+                            <li>Coloque chantilly no topo</li>
+                            <li>Decore com chocolate ralado</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Receita 4 -->
+                <div class="receita-card">
+                    <h3>Latte Macchiato</h3>
+                    <div class="ingredientes">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>250ml de leite vaporizado</li>
+                            <li>30ml de café espresso</li>
+                            <li>Espuma de leite</li>
+                            <li>Canela em pó</li>
+                        </ul>
+                    </div>
+                    <div class="modo-preparo">
+                        <h4>Modo de Preparo:</h4>
+                        <ol>
+                            <li>Aqueça o leite em panela ou vapore</li>
+                            <li>Despeje o leite quente em copo alto</li>
+                            <li>Prepare o espresso</li>
+                            <li>Adicione o espresso lentamente sobre o leite</li>
+                            <li>Complete com espuma de leite</li>
+                            <li>Polvilhe canela por cima</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Receita 5 -->
+                <div class="receita-card">
+                    <h3>Café Espresso Duplo</h3>
+                    <div class="ingredientes">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>60ml de café espresso</li>
+                            <li>Xícara de porcelana aquecida</li>
+                            <li>Grãos de café premium</li>
+                        </ul>
+                    </div>
+                    <div class="modo-preparo">
+                        <h4>Modo de Preparo:</h4>
+                        <ol>
+                            <li>Aqueça a xícara de porcelana</li>
+                            <li>Prepare a máquina de espresso</li>
+                            <li>Moa os grãos de café na hora</li>
+                            <li>Coloque o pó na porta-filtro</li>
+                            <li>Extraia o espresso por 25-30 segundos</li>
+                            <li>Sirva imediatamente e desfrute</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Receita 6 -->
+                <div class="receita-card">
+                    <h3>Café Coado Tradicional</h3>
+                    <div class="ingredientes">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>150ml de água filtrada quente</li>
+                            <li>20g de café moído médio</li>
+                            <li>Filtro de papel</li>
+                            <li>Xícara</li>
+                        </ul>
+                    </div>
+                    <div class="modo-preparo">
+                        <h4>Modo de Preparo:</h4>
+                        <ol>
+                            <li>Aqueça água a 90-96°C</li>
+                            <li>Coloque o filtro no coador</li>
+                            <li>Adicione o pó de café moído</li>
+                            <li>Despeje água lentamente em movimentos circulares</li>
+                            <li>Aguarde a água passar completamente</li>
+                            <li>Aprecie seu café coado perfeito</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Receita 7 -->
+                <div class="receita-card">
+                    <h3>Café Frappe Gelado</h3>
+                    <div class="ingredientes">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>2 colheres de café solúvel</li>
+                            <li>2 colheres de açúcar</li>
+                            <li>3 colheres de água quente</li>
+                            <li>Cubos de gelo</li>
+                            <li>100ml de leite frio</li>
+                        </ul>
+                    </div>
+                    <div class="modo-preparo">
+                        <h4>Modo de Preparo:</h4>
+                        <ol>
+                            <li>Misture café solúvel e açúcar em copo</li>
+                            <li>Adicione água quente e misture bem</li>
+                            <li>Bata com garfo até formar espuma</li>
+                            <li>Coloque cubos de gelo em outro copo</li>
+                            <li>Despeje o café batido e complete com leite</li>
+                            <li>Decore com espuma de café</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Receita 8 -->
+                <div class="receita-card">
+                    <h3>Café com Calda de Baunilha</h3>
+                    <div class="ingredientes">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>30ml de café espresso</li>
+                            <li>120ml de leite vaporizado</li>
+                            <li>2 colheres de calda de baunilha</li>
+                            <li>Espuma de leite</li>
+                            <li>Canela em pó</li>
+                        </ul>
+                    </div>
+                    <div class="modo-preparo">
+                        <h4>Modo de Preparo:</h4>
+                        <ol>
+                            <li>Prepare o espresso em xícara aquecida</li>
+                            <li>Adicione a calda de baunilha</li>
+                            <li>Vapore o leite até 65°C</li>
+                            <li>Despeje o leite vaporizado sobre o espresso</li>
+                            <li>Complete com a espuma de leite</li>
+                            <li>Finalize com canela em pó</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos -->
+        <section id="produtos">
+            <h2>🎁 Produtos Especiais de Coffee Shop</h2>
+            <p style="font-size: 1.05em; margin-bottom: 20px;">
+                Confira os melhores produtos para preparar e servir suas bebidas de café!
+            </p>
+            
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <h3>☕ Máquina de Espresso</h3>
+                    <p>Máquinas profissionais e semi-profissionais para preparar espresso perfeito. Controle de temperatura e pressão ajustáveis.</p>
+                    <div class="badge">Popular</div>
+                </div>
+
+                <div class="produto-card">
+                    <h3>🌈 Grãos de Café Premium</h3>
+                    <p>Seleção de grãos de café de origem única e blends especiais. Torra light, medium e dark roast para todos os gostos.</p>
+                    <div class="badge">Essencial</div>
+                </div>
+
+                <div class="produto-card">
+                    <h3>✨ Caldas e Xaropes</h3>
+                    <p>Caldas gourmet em diversos sabores: caramelo, baunilha, avelã, café e chocolate. Perfeitas para complementar suas bebidas.</p>
+                    <div class="badge">Decoração</div>
+                </div>
+
+                <div class="produto-card">
+                    <h3>🎨 Acessórios de Café</h3>
+                    <p>Coadores, filtros reutilizáveis, xícaras de porcelana, colheres medidoras e outros acessórios profissionais para café.</p>
+                    <div class="badge">Profissional</div>
+                </div>
+
+                <div class="produto-card">
+                    <h3>🧁 Bebidas Complementares</h3>
+                    <p>Bebidas em pó, achocolatado premium, chocolate belga e outros complementos para suas bebidas de café.</p>
+                    <div class="badge">Presenteável</div>
+                </div>
+
+                <div class="produto-card">
+                    <h3>🌺 Moedor de Café</h3>
+                    <p>Moinhos manuais e elétricos com regulagem de granulometria. Moa seus grãos na hora para máximo sabor e aroma.</p>
+                    <div class="badge">Premium</div>
+                </div>
+
+                <div class="produto-card">
+                    <h3>🍓 Leite Especial para Café</h3>
+                    <p>Leite integral, semidesnatado, desnatado, amêndoa e outras alternativas veganas para café. Tudo para seu gosto perfeito.</p>
+                    <div class="badge">Sabor</div>
+                </div>
+
+                <div class="produto-card">
+                    <h3>📏 Equipamento de Dosagem</h3>
+                    <p>Balanças digitais de precisão, medidores de café e colheres calibradas para dosagens perfeitas em cada xícara.</p>
+                    <div class="badge">Precisão</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Personagens South Park -->
+        <section id="personagens" class="south-park-section">
+            <h2>👥 Os Personagens Adoram Café!</h2>
+            <p style="font-size: 1.05em; line-height: 1.8;">
+                Na série South Park, tomar um café é sempre um momento especial! 
+                Kyle e seus amigos sempre aproveitam para se reunir em um bom coffee shop. 
+                Agora você pode trazer a magia de South Park para sua cozinha com nossas bebidas incríveis!
+            </p>
+            
+            <div class="decoracao">
+                <img src="randy.jpg" alt="Randy South Park">
+                <img src="randy2.gif" alt="Randy Animado">
+                <img src="TOALINHA.jpg" alt="Decoração South Park">
+            </div>
+
+            <p style="margin-top: 20px; font-weight: bold;">
+                🎉 Prepare bebidas incríveis e divirta-se como os personagens de South Park! 🎉
+            </p>
+        </section>
+
+        <!-- Seção de Contato -->
+        <section id="contato">
+            <h2>📞 Entre em Contato</h2>
+            <p style="font-size: 1.05em; margin-bottom: 20px;">
+                Gostou de nossas bebidas? Quer fazer seu pedido?
+            </p>
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                        color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                <p>📧 E-mail: coffee@southpark.com</p>
+                <p>📱 WhatsApp: (11) 9999-8888</p>
+                <p>📍 Localização: South Park, Colorado</p>
+                <p style="margin-top: 10px;">Horário de funcionamento: Segunda a Domingo - 06h às 22h</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 South Park Coffee Shop - Bebidas e Produtos Incríveis</p>
+        <p>Criado com ❤️ para os fãs de South Park e café</p>
+        <p>Todas as bebidas são originais e testadas por nosso time!</p>
+    </footer>
+</body>
+</html>

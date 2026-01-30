@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cannabis Strains - Estudo Cyberpunk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f1e 100%);
+            background-attachment: fixed;
+            color: #00ff88;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Background Image */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('Fundo.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 4px solid #00ff88;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5), inset 0 0 30px rgba(255, 0, 110, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.2), transparent);
+            animation: scan 3s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        h1 {
+            font-size: 3em;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px #00ff88, 0 0 30px #ff006e;
+            animation: glow 2s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 15px #00ff88, 0 0 30px #ff006e; }
+            50% { text-shadow: 0 0 25px #00ff88, 0 0 50px #ff006e, 0 0 80px #ffbe0b; }
+        }
+
+        .subtitle {
+            color: #ff006e;
+            margin-top: 10px;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* Info Section */
+        .info-section {
+            background: rgba(10, 14, 39, 0.85);
+            border-left: 5px solid #ffbe0b;
+            border-right: 5px solid #00ff88;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3), inset 0 0 20px rgba(255, 0, 110, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-section h2 {
+            color: #ffbe0b;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 1.6em;
+            letter-spacing: 2px;
+        }
+
+        .info-section p {
+            margin-bottom: 12px;
+            line-height: 1.8;
+            color: #00ff88;
+        }
+
+        /* Grid de Strains */
+        .strains-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .strain-card {
+            background: rgba(15, 15, 30, 0.9);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strain-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            animation: shimmer 3s infinite;
+            z-index: 0;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(-100%, -100%); }
+            100% { transform: translate(100%, 100%); }
+        }
+
+        .strain-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff006e;
+            box-shadow: 0 0 50px rgba(255, 0, 110, 0.6), 0 0 30px rgba(0, 255, 136, 0.3);
+            background: rgba(15, 15, 30, 0.95);
+        }
+
+        .strain-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .strain-name {
+            color: #ffbe0b;
+            font-size: 1.6em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 190, 11, 0.5);
+        }
+
+        .strain-type {
+            color: #ff006e;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .strain-details {
+            margin: 15px 0;
+        }
+
+        .detail-label {
+            color: #00ff88;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .detail-content {
+            color: #e0e0e0;
+            font-size: 0.95em;
+            line-height: 1.6;
+            padding-left: 10px;
+            border-left: 2px solid #00ff88;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            text-transform: uppercase;
+        }
+
+        .tag.sativa {
+            background: rgba(255, 190, 11, 0.1);
+            border-color: #ffbe0b;
+            color: #ffbe0b;
+        }
+
+        .tag.indica {
+            background: rgba(255, 0, 110, 0.1);
+            border-color: #ff006e;
+            color: #ff006e;
+        }
+
+        .tag.hybrid {
+            background: rgba(100, 200, 255, 0.1);
+            border-color: #64c8ff;
+            color: #64c8ff;
+        }
+
+        /* Terminal Style */
+        .terminal {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff88;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .terminal p {
+            margin: 5px 0;
+            color: #00ff88;
+        }
+
+        .prompt {
+            color: #ff006e;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            border-top: 4px solid #ff006e;
+            padding: 30px;
+            text-align: center;
+            margin-top: 60px;
+            color: #00ff88;
+            box-shadow: inset 0 0 30px rgba(255, 0, 110, 0.1);
+        }
+
+        footer p {
+            margin: 8px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .strains-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .info-section {
+                padding: 20px;
+            }
+        }
+
+        /* Scroll */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00ff88;
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff006e;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CANNABIS STRAINS DATABASE</h1>
+        <p class="subtitle">>> Sistema de Análise Educacional v2.0.1</p>
+    </header>
+
+    <div class="container">
+        <div class="info-section">
+            <h2>📊 Sobre Este Projeto</h2>
+            <p>Base de dados educacional sobre 8 strains canábicas principais. Este projeto é destinado a fins de estudo, pesquisa e educação sobre as variedades de cannabis, seus perfis terpênicos, e aplicações terapêuticas conhecidas.</p>
+            <p>As informações aqui compiladas baseiam-se em pesquisas científicas e dados disponíveis publicamente sobre as características botânicas e químicas de cada strain.</p>
+        </div>
+
+        <div class="strains-grid">
+            <!-- Strain 1: Blue Dream -->
+            <div class="strain-card">
+                <div class="strain-name">Blue Dream</div>
+                <div class="strain-type">Hybrid (60% Sativa / 40% Indica)</div>
+                
+                <div class="tags">
+                    <span class="tag hybrid">HYBRID</span>
+                    <span class="tag sativa">SATIVA DOM</span>
+                </div>
+
+                <div class="strain-details">
+                    <div class="detail-label">Genética</div>
+                    <div class="detail-content">Blueberry × Haze</div>
+
+                    <div class="detail-label">Perfil Terpênico Principal</div>
+                    <div class="detail-content">Mirceno, Pineno, Cineol</div>
+
+                    <div class="detail-label">Aromas</div>
+                    <div class="detail-content">Frutas silvestres, blueberry, herbal doce</div>
+
+                    <div class="detail-label">Efeitos Conhecidos</div>
+                    <div class="detail-content">Euforia, criatividade, relaxamento corporal leve, foco mental</div>
+
+                    <div class="detail-label">Aplicações Terapêuticas</div>
+                    <div class="detail-content">Depressão, fadiga, estresse, dor crônica leve</div>
+
+                    <div class="detail-label">Teor Médio de THC</div>
+                    <div class="detail-content">17-24%</div>
+                </div>
+            </div>
+
+            <!-- Strain 2: OG Kush -->
+            <div class="strain-card">
+                <div class="strain-name">OG Kush</div>
+                <div class="strain-type">Hybrid (55% Sativa / 45% Indica)</div>
+                
+                <div class="tags">
+                    <span class="tag hybrid">HYBRID</span>
+                    <span class="tag indica">INDICA BALANCEADA</span>
+                </div>
+
+                <div class="strain-details">
+                    <div class="detail-label">Genética</div>
+                    <div class="detail-content">Hindu Kush × Lemon Thai (especulado)</div>
+
+                    <div class="detail-label">Perfil Terpênico Principal</div>
+                    <div class="detail-content">Limoneno, Mirceno, Beta-cariofileno</div>
+
+                    <div class="detail-label">Aromas</div>
+                    <div class="detail-content">Cítrico, pinheiro, terroso, especiado</div>
+
+                    <div class="detail-label">Efeitos Conhecidos</div>
+                    <div class="detail-content">Relaxamento profundo, alívio de tensão, euforia suave, sedação leve</div>
+
+                    <div class="detail-label">Aplicações Terapêuticas</div>
+                    <div class="detail-content">Insônia, ansiedade, dor crônica, náusea, PTSD</div>
+
+                    <div class="detail-label">Teor Médio de THC</div>
+                    <div class="detail-content">20-25%</div>
+                </div>
+            </div>
+
+            <!-- Strain 3: Sour Diesel -->
+            <div class="strain-card">
+                <div class="strain-name">Sour Diesel</div>
+                <div class="strain-type">Sativa Dominante (90% Sativa / 10% Indica)</div>
+                
+                <div class="tags">
+                    <span class="tag sativa">SATIVA DOM</span>
+                    <span class="tag sativa">ENERGÉTICO</span>
+                </div>
+
+                <div class="strain-details">
+                    <div class="detail-label">Genética</div>
+                    <div class="detail-content">Chemdawg × Super Skunk</div>
+
+                    <div class="detail-label">Perfil Terpênico Principal</div>
+                    <div class="detail-content">Limoneno, Mirceno, Pineno</div>
+
+                    <div class="detail-label">Aromas</div>
+                    <div class="detail-content">Cítrico pungente, combustível, terroso, pimentado</div>
+
+                    <div class="detail-label">Efeitos Conhecidos</div>
+                    <div class="detail-content">Energia, foco mental intenso, criatividade, euforia duradoura</div>
+
+                    <div class="detail-label">Aplicações Terapêuticas</div>
+                    <div class="detail-content">Depressão, fadiga, TDAH, perda de apetite, dor crônica</div>
+
+                    <div class="detail-label">Teor Médio de THC</div>
+                    <div class="detail-content">19-25%</div>
+                </div>
+            </div>
+
+            <!-- Strain 4: Northern Lights -->
+            <div class="strain-card">
+                <div class="strain-name">Northern Lights</div>
+                <div class="strain-type">Indica Pura (95% Indica / 5% Sativa)</div>
+                
+                <div class="tags">
+                    <span class="tag indica">INDICA PURA</span>
+                    <span class="tag indica">RELAXANTE</span>
+                </div>
+
+                <div class="strain-details">
+                    <div class="detail-label">Genética</div>
+                    <div class="detail-content">Afghani × Thai (cruzamento clássico)</div>
+
+                    <div class="detail-label">Perfil Terpênico Principal</div>
+                    <div class="detail-content">Mirceno, Pineno, Beta-cariofileno</div>
+
+                    <div class="detail-label">Aromas</div>
+                    <div class="detail-content">Doce, floral, pinheiro, especiado</div>
+
+                    <div class="detail-label">Efeitos Conhecidos</div>
+                    <div class="detail-content">Sedação completa, corpo pesado, euforia suave, couch-lock</div>
+
+                    <div class="detail-label">Aplicações Terapêuticas</div>
+                    <div class="detail-content">Insônia, ansiedade crônica, dor severa, espasmos musculares, inflamação</div>
+
+                    <div class="detail-label">Teor Médio de THC</div>
+                    <div class="detail-content">16-21%</div>
+                </div>
+            </div>
+
+            <!-- Strain 5: Jack Herer -->
+            <div class="strain-card">
+                <div class="strain-name">Jack Herer</div>
+                <div class="strain-type">Hybrid (55% Sativa / 45% Indica)</div>
+                
+                <div class="tags">
+                    <span class="tag sativa">SATIVA DOM</span>
+                    <span class="tag hybrid">EQUILIBRADO</span>
+                </div>
+
+                <div class="strain-details">
+                    <div class="detail-label">Genética</div>
+                    <div class="detail-content">Haze × Red Skunk × Northern Lights #5</div>
+
+                    <div class="detail-label">Perfil Terpênico Principal</div>
+                    <div class="detail-content">Pineno, Limoneno, Mirceno, Terpinoleno</div>
+
+                    <div class="detail-label">Aromas</div>
+                    <div class="detail-content">Pinheiro fresco, cítrico, flores, madeira</div>
+
+                    <div class="detail-label">Efeitos Conhecidos</div>
+                    <div class="detail-content">Clareza mental, criatividade elevada, relaxamento moderado, energia moderada</div>
+
+                    <div class="detail-label">Aplicações Terapêuticas</div>
+                    <div class="detail-content">Depressão, fadiga, dor crônica, migrânea, falta de apetite</div>
+
+                    <div class="detail-label">Teor Médio de THC</div>
+                    <div class="detail-content">18-24%</div>
+                </div>
+            </div>
+
+            <!-- Strain 6: Girl Scout Cookies (GSC) -->
+            <div class="strain-card">
+                <div class="strain-name">Girl Scout Cookies</div>
+                <div class="strain-type">Hybrid (60% Indica / 40% Sativa)</div>
+                
+                <div class="tags">
+                    <span class="tag indica">INDICA DOM</span>
+                    <span class="tag hybrid">EQUILIBRADO</span>
+                </div>
+
+                <div class="strain-details">
+                    <div class="detail-label">Genética</div>
+                    <div class="detail-content">Durban Poison × OG Kush</div>
+
+                    <div class="detail-label">Perfil Terpênico Principal</div>
+                    <div class="detail-content">Beta-cariofileno, Limoneno, Mirceno</div>
+
+                    <div class="detail-label">Aromas</div>
+                    <div class="detail-content">Doce, chocolate, nozes, terroso, pimentado</div>
+
+                    <div class="detail-label">Efeitos Conhecidos</div>
+                    <div class="detail-content">Euforia intenso, relaxamento corporal, criatividade, sedação moderada</div>
+
+                    <div class="detail-label">Aplicações Terapêuticas</div>
+                    <div class="detail-content">Dor crônica, insônia, estresse, ansiedade, depressão, fadiga</div>
+
+                    <div class="detail-label">Teor Médio de THC</div>
+                    <div class="detail-content">25-28%</div>
+                </div>
+            </div>
+
+            <!-- Strain 7: Granddaddy Purple -->
+            <div class="strain-card">
+                <div class="strain-name">Granddaddy Purple</div>
+                <div class="strain-type">Indica Dominante (70% Indica / 30% Sativa)</div>
+                
+                <div class="tags">
+                    <span class="tag indica">INDICA DOM</span>
+                    <span class="tag indica">SEDATIVO</span>
+                </div>
+
+                <div class="strain-details">
+                    <div class="detail-label">Genética</div>
+                    <div class="detail-content">Big Bud × Purple Urkle</div>
+
+                    <div class="detail-label">Perfil Terpênico Principal</div>
+                    <div class="detail-content">Mirceno, Beta-cariofileno, Limoneno</div>
+
+                    <div class="detail-label">Aromas</div>
+                    <div class="detail-content">Frutas, uva, chocolate, pinho, terroso</div>
+
+                    <div class="detail-label">Efeitos Conhecidos</div>
+                    <div class="detail-content">Relaxamento profundo, euforia suave, sedação forte, alívio de dor</div>
+
+                    <div class="detail-label">Aplicações Terapêuticas</div>
+                    <div class="detail-content">Insônia, dor crônica severa, inflamação, enxaqueca, espasmos musculares</div>
+
+                    <div class="detail-label">Teor Médio de THC</div>
+                    <div class="detail-content">18-25%</div>
+                </div>
+            </div>
+
+            <!-- Strain 8: White Widow -->
+            <div class="strain-card">
+                <div class="strain-name">White Widow</div>
+                <div class="strain-type">Hybrid Balanceado (50% Sativa / 50% Indica)</div>
+                
+                <div class="tags">
+                    <span class="tag hybrid">HYBRID</span>
+                    <span class="tag hybrid">BALANCEADO</span>
+                </div>
+
+                <div class="strain-details">
+                    <div class="detail-label">Genética</div>
+                    <div class="detail-content">Brazilian Sativa × Indian Indica</div>
+
+                    <div class="detail-label">Perfil Terpênico Principal</div>
+                    <div class="detail-content">Mirceno, Pineno, Limoneno, Beta-cariofileno</div>
+
+                    <div class="detail-label">Aromas</div>
+                    <div class="detail-content">Pinheiro, terroso, amadeirado, especiado, doçura sutil</div>
+
+                    <div class="detail-label">Efeitos Conhecidos</div>
+                    <div class="detail-content">Energia moderada, relaxamento corporal, euforia equilibrada, criatividade</div>
+
+                    <div class="detail-label">Aplicações Terapêuticas</div>
+                    <div class="detail-content">Dor crônica, estresse, depressão, fadiga, ansiedade, perda de apetite</div>
+
+                    <div class="detail-label">Teor Médio de THC</div>
+                    <div class="detail-content">20-25%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>📚 Informações Científicas Importantes</h2>
+            <p><strong>Terpenos:</strong> São compostos aromáticos da cannabis que interagem com o THC e CBD, modificando os efeitos e benefícios terapêuticos. O perfil terpênico é crucial para entender os efeitos de cada strain.</p>
+            <p><strong>THC vs CBD:</strong> O THC (tetrahidrocanabinol) é o principal composto psicoativo. O CBD (canabidiol) é não-psicoativo e tem propriedades anti-inflamatórias e terapêuticas.</p>
+            <p><strong>Efeito Entourage:</strong> A combinação de vários canabinoides e terpenos produz efeitos sinérgicos maiores do que um composto isolado.</p>
+            <p><strong>Sativa vs Indica:</strong> As strains Sativa tendem a produzir efeitos cerebrais estimulantes, enquanto Indica produz efeitos corporais relaxantes. Hybrids combinam características de ambas.</p>
+        </div>
+
+        <div class="terminal">
+            <p><span class="prompt">$></span> CONSULTA DE DADOS - Cannabis Strains v2.0.1</p>
+            <p><span class="prompt">$></span> Total de strains analisadas: 8</p>
+            <p><span class="prompt">$></span> Teor THC médio: 17-28%</p>
+            <p><span class="prompt">$></span> Categorias: Sativa (25%), Indica (25%), Hybrid (50%)</p>
+            <p><span class="prompt">$></span> Status: [████████████████████] 100% Carregado</p>
+            <p><span class="prompt">$></span> Projeto educacional - Para fins de pesquisa e estudo</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>🧬 CANNABIS STRAINS EDUCATIONAL DATABASE © 2026</p>
+        <p>Projeto de estudo com design Cyberpunk e fundo temático</p>
+        <p>Informações baseadas em dados científicos públicos e pesquisas disponíveis</p>
+        <p style="margin-top: 15px; font-size: 0.85em; color: #ff006e;">Disclaimer: Este projeto é exclusivamente para fins educacionais e de pesquisa. Consulte legislação local antes de qualquer uso.</p>
+    </footer>
+</body>
+</html>

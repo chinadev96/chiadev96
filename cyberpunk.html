@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk - Estudo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f1e 100%);
+            color: #00ff88;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 3px solid #00ff88;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #00ff88, 0 0 20px #ff006e;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px #00ff88, 0 0 20px #ff006e; }
+            50% { text-shadow: 0 0 20px #00ff88, 0 0 40px #ff006e, 0 0 60px #ffbe0b; }
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* Grid de Imagens */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: rgba(15, 15, 30, 0.8);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .card:hover {
+            transform: scale(1.05) translateY(-10px);
+            border-color: #ff006e;
+            box-shadow: 0 0 40px rgba(255, 0, 110, 0.5), 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9) contrast(1.1);
+        }
+
+        .card:hover img {
+            filter: brightness(1.2) contrast(1.3) hue-rotate(10deg);
+        }
+
+        .card-content {
+            padding: 20px;
+            background: rgba(10, 14, 39, 0.95);
+        }
+
+        .card h2 {
+            color: #ffbe0b;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 1.2em;
+        }
+
+        .card p {
+            color: #00ff88;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        /* Seção de Info */
+        .info-section {
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 5px solid #ff006e;
+            border-right: 5px solid #00ff88;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 5px;
+            box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        .info-section h2 {
+            color: #ffbe0b;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 1.5em;
+        }
+
+        .info-section p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 3px solid #ff006e;
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            color: #00ff88;
+        }
+
+        /* Efeito de Glitch */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;;
+        }
+
+        .glitch::before {
+            animation: glitch-1 0.3s infinite;
+            color: #ff006e;
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch-2 0.3s infinite;
+            color: #00ff88;
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+            0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, -2px); }
+            20% { clip-path: inset(92% 0 1% 0); transform: translate(2px, 2px); }
+            40% { clip-path: inset(43% 0 1% 0); transform: translate(-2px, 2px); }
+            60% { clip-path: inset(25% 0 58% 0); transform: translate(2px, -2px); }
+            80% { clip-path: inset(54% 0 7% 0); transform: translate(-2px, -2px); }
+            100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, 2px); }
+        }
+
+        @keyframes glitch-2 {
+            0% { clip-path: inset(27% 0 58% 0); transform: translate(2px, 2px); }
+            20% { clip-path: inset(98% 0 1% 0); transform: translate(-2px, -2px); }
+            40% { clip-path: inset(18% 0 58% 0); transform: translate(2px, -2px); }
+            60% { clip-path: inset(4% 0 26% 0); transform: translate(-2px, 2px); }
+            80% { clip-path: inset(83% 0 10% 0); transform: translate(2px, 2px); }
+            100% { clip-path: inset(25% 0 58% 0); transform: translate(-2px, -2px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="glitch" data-text="CYBERPUNK WORLD">CYBERPUNK WORLD</h1>
+        <p style="color: #ff006e; margin-top: 10px; font-size: 1.1em;">Bem-vindo à Metrópole Futurista</p>
+    </header>
+
+    <div class="container">
+        <div class="info-section">
+            <h2>O Que é Cyberpunk?</h2>
+            <p>Cyberpunk é um subgênero de ficção científica que explora uma visão futurista distópica, caracterizada por avanços tecnológicos, cidades megapolares, e a fusão entre humano e máquina.</p>
+            <p>Este projeto é um estudo de design web com temática cyberpunk, utilizando cores vibrantes, efeitos visuais e componentes interativos.</p>
+        </div>
+
+        <h2 style="color: #ffbe0b; text-align: center; margin: 40px 0; text-transform: uppercase; font-size: 1.8em;">Galeria de Imagens</h2>
+
+        <div class="gallery">
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="Fundo.jpg" alt="Fundo Cyberpunk">
+                <div class="card-content">
+                    <h2>Fundo Futurista</h2>
+                    <p>Imagem de fundo com elementos da estética cyberpunk, cores neon e estruturas urbanas futuristas.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="Kyle.html" alt="Kyle" onerror="this.src='Fundo.jpg'">
+                <div class="card-content">
+                    <h2>Personagem Kyle</h2>
+                    <p>Personagem icônico do universo cyberpunk, representando a contra-cultura e a rebeldia.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="Kylecaffe.html" alt="Kyle Caffé" onerror="this.src='Fundo.jpg'">
+                <div class="card-content">
+                    <h2>Kyle no Caffé</h2>
+                    <p>Cena de Kyle em um ambiente urbano, capturando a essência da vida nas metrópoles futuristas.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="Randy.jpg" alt="Randy">
+                <div class="card-content">
+                    <h2>Personagem Randy</h2>
+                    <p>Outro personagem importante do universo, representando diferentes facetas da sociedade cyberpunk.</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <img src="RANDY2.gif" alt="Randy 2">
+                <div class="card-content">
+                    <h2>Randy Animado</h2>
+                    <p>Versão animada do personagem, adicionando movimento e vida às histórias cyberpunk.</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card">
+                <img src="TOALINHA.jpg" alt="Detalhe">
+                <div class="card-content">
+                    <h2>Elementos Visuais</h2>
+                    <p>Detalhes e elementos visuais que complementam a narrativa cyberpunk do projeto.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>Características do Design</h2>
+            <p><strong>Cores Neon:</strong> Uso de verde (#00ff88), rosa (#ff006e) e amarelo (#ffbe0b) para criar atmosfera futurista.</p>
+            <p><strong>Efeito Glitch:</strong> O título possui animação glitch que simula falhas tecnológicas.</p>
+            <p><strong>Transições Suaves:</strong> Hover effects e animações que criam interatividade visual.</p>
+            <p><strong>Typography Monospace:</strong> Fonte Courier New para simular interfaces de computador.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>🌐 Projeto de Estudo HTML/CSS - Temática Cyberpunk © 2026</p>
+        <p>Design responsivo para desktop e mobile</p>
+    </footer>
+</body>
+</html>
